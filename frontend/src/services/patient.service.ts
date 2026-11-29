@@ -29,7 +29,7 @@ export interface Patient {
 
 export const patientService = {
   async searchPatients(query: string): Promise<Patient[]> {
-    const token = localStorage.getItem('dcms_token');
+    const token = localStorage.getItem('token');
     const response = await axios.get(`${API_URL}/patients`, {
       params: { q: query },
       headers: { Authorization: `Bearer ${token}` },
@@ -38,7 +38,7 @@ export const patientService = {
   },
 
   async getPatientById(id: string): Promise<Patient> {
-    const token = localStorage.getItem('dcms_token');
+    const token = localStorage.getItem('token');
     const response = await axios.get(`${API_URL}/patients/${id}`, {
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -46,7 +46,7 @@ export const patientService = {
   },
 
   async createPatient(data: Omit<Patient, 'id' | 'fileNumber' | 'createdAt'>): Promise<Patient> {
-    const token = localStorage.getItem('dcms_token');
+    const token = localStorage.getItem('token');
     const response = await axios.post(`${API_URL}/patients`, data, {
       headers: { Authorization: `Bearer ${token}` },
     });
